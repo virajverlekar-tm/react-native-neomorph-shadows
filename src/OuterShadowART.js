@@ -1,11 +1,31 @@
 import React from 'react';
 import { ShadowARTType } from './types';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Surface, Shape, Group } from '@react-native-community/art';
 import { getPathWithRadius, transformShadowPropsForAndroid } from './helpers';
+import { isFabric, toBoxShadow } from './boxShadow';
 
 export default class OuterShadowART extends React.PureComponent {
   render() {
+    if (isFabric()) {
+      const { width = 0, height = 0, borderRadius, backgroundColor } = this.props;
+      return (
+        <View
+          pointerEvents="none"
+          style={[
+            styles.boxShadow,
+            {
+              width,
+              height,
+              borderRadius,
+              backgroundColor,
+              boxShadow: toBoxShadow(this.props, false),
+            },
+          ]}
+        />
+      );
+    }
+
     const {
       width = 0,
       height = 0,
@@ -48,6 +68,11 @@ const styles = StyleSheet.create({
   surface: {
     backgroundColor: 'transparent',
     position: 'absolute',
+  },
+  boxShadow: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
   },
 });
 

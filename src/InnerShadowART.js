@@ -1,11 +1,32 @@
 /* eslint-disable react-native/no-inline-styles */
 import React from 'react';
 import { ShadowARTType } from './types';
+import { View } from 'react-native';
 import { Surface, Shape, Group } from '@react-native-community/art';
 import { getPathWithRadius, transformShadowPropsForAndroid } from './helpers';
+import { isFabric, toBoxShadow } from './boxShadow';
 
 export default class InnerShadowART extends React.PureComponent {
   render() {
+    if (isFabric()) {
+      // Parent containers already clip (overflow: hidden) and paint the background.
+      const { width = 0, height = 0, borderRadius } = this.props;
+      return (
+        <View
+          pointerEvents="none"
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width,
+            height,
+            borderRadius,
+            boxShadow: toBoxShadow(this.props, true),
+          }}
+        />
+      );
+    }
+
     const {
       width = 0,
       height = 0,
