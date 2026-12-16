@@ -1,7 +1,7 @@
 import React from 'react';
 import { OuterShadowType } from './types';
 import { View, Platform } from 'react-native';
-import OuterShadowART from './OuterShadowART';
+import OuterShadowLayer from './OuterShadowLayer';
 import { transformStyleProps } from './helpers';
 
 export default class OuterShadow extends React.PureComponent {
@@ -32,7 +32,7 @@ export default class OuterShadow extends React.PureComponent {
     return (
       <View style={{ ...viewStyle, ...outsideViewStyle }} {...containerProps}>
         <View pointerEvents={'none'}>
-          <OuterShadowART {...allShadowProps} />
+          <OuterShadowLayer {...allShadowProps} />
         </View>
         <View style={{ ...viewStyle, ...insideViewStyle }}>{children}</View>
       </View>

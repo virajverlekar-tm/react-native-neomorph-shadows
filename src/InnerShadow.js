@@ -1,7 +1,7 @@
 import React from 'react';
 import { InnerShadowType } from './types';
 import { StyleSheet, View } from 'react-native';
-import InnerShadowART from './InnerShadowART';
+import InnerShadowLayer from './InnerShadowLayer';
 import { transformStyleProps } from './helpers';
 
 
@@ -19,7 +19,7 @@ export default class InnerShadow extends React.PureComponent {
     return (
       <View style={{ ...viewStyle, ...outsideViewStyle }} {...containerProps}>
         <View style={[styles.container, { ...viewStyle, backgroundColor }]}>
-          <InnerShadowART {...allShadowProps} />
+          <InnerShadowLayer {...allShadowProps} />
         </View>
         <View style={{ ...viewStyle, ...insideViewStyle }}>{children}</View>
       </View>

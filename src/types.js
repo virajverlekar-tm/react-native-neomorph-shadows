@@ -1,7 +1,7 @@
 import { number, shape, string, node, bool } from 'prop-types';
 import { ViewPropTypes } from 'deprecated-react-native-prop-types';
 
-export const ShadowARTType = {
+export const ShadowLayerType = {
     width: number.isRequired,
     height: number.isRequired,
     borderRadius: number,

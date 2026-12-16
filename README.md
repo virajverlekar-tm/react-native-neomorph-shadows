@@ -17,34 +17,13 @@ Shadows and neumorphism/neomorphism for iOS & Android (like iOS).
 ## Installation
 
 IMPORTANT:
-this library, starting from v1.0.0, no longer supports expo because [`React Native Art`]('https://github.com/react-native-community/art') library was recently deprecated from expo.
-
-### Step 1
+since v2.0.0 shadows are drawn with React Native's `boxShadow` style, so the library needs the
+**New Architecture (React Native 0.76+)**. `@react-native-community/art` is no longer used.
 
 Run the command below to install the plugin.
 
 ```bash
 npm i react-native-neomorph-shadows
-```
-
-### Step 2
-
-You need to install [`React Native Art`]('https://github.com/react-native-community/art') in your project.
-
-```bash
-npm install @react-native-community/art --save
-```
-
-With autolinking (react-native 0.60+)
-
-```bash
-cd ios && pod install && cd ..
-```
-
-Pre 0.60
-
-```bash
-react-native link @react-native-community/art
 ```
 
 Great! Let's start to use it.
@@ -70,7 +49,7 @@ import { Shadow } from 'react-native-neomorph-shadows';
 
 <Shadow
   inner // <- enable inner shadow
-  useArt // <- set this prop to use non-native shadow on ios
+  useArt // <- set this prop to use the boxShadow layer on ios too
   style={{
     shadowOffset: {width: 10, height: 10},
     shadowOpacity: 1,
@@ -216,7 +195,7 @@ const AnimatedNeomorphBlur = Animated.createAnimatedComponent(NeomorphBlur);
 | Prop     | Type   | Default   | Description                                                                                                                                               |
 | -------- | ------ | --------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | style    | object | undefined | Like View/Layout style prop with a few difference. **Flex** not available. **width** & **height** is required. (None of this is about the **ShadowFlex**) |  |
-| useArt   | bool   | false     | If **true**, the component will use drawable shadow on both platform (iOS, Android)                                                                       |
+| useArt   | bool   | false     | If **true**, iOS also uses the `boxShadow` layer (Android always does)                                                                                       |
 | inner    | bool   | false     | If **true**, a shadow will be inside of component                                                                                                         |
 | children | node   | undefined |                                                                                                                                                           |
 

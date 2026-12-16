@@ -1,32 +1,5 @@
 /* eslint-disable no-bitwise */
-import { Platform, StyleSheet } from 'react-native';
-
-export function getPathWithRadius(width, height, borderRadius) {
-  if (borderRadius) {
-    const APrefix = `A ${borderRadius}, ${borderRadius}, 0 0 1`;
-    const ATopLeft = `${APrefix} ${borderRadius},0`;
-    const ATopRight = `${APrefix} ${width},${borderRadius}`;
-    const ABottomRight = `${APrefix} ${width - borderRadius},${height}`;
-    const ABottomLeft = `${APrefix} 0,${height - borderRadius}`;
-    return `M 0,${borderRadius} ${ATopLeft} H ${
-      width - borderRadius
-      } ${ATopRight} V ${
-      height - borderRadius
-      } ${ABottomRight} H ${borderRadius} ${ABottomLeft} Z`;
-  } else {
-    return `M 0,0 H ${width} V ${height} H 0 Z`;
-  }
-}
-
-export function transformShadowPropsForAndroid(props) {
-  const shadowProps = { ...props };
-  if (Platform.OS === 'android') {
-    shadowProps.shadowRadius = props.shadowRadius * 2;
-    shadowProps.shadowOffset.x = props.shadowOffset.x * 3;
-    shadowProps.shadowOffset.y = props.shadowOffset.y * 3;
-  }
-  return shadowProps;
-}
+import { StyleSheet } from 'react-native';
 
 export function transformStyleProps(styleProps, neomorph) {
   let {

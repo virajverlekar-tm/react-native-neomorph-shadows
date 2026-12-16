@@ -1,13 +1,10 @@
 import { processColor } from 'react-native';
 
 /*
- * New Architecture (Fabric) cannot render @react-native-community/art, whose Android and iOS
- * implementations rely on custom shadow nodes. Fabric does support the CSS-like `boxShadow`
- * style (outset and inset), so the ART layers are replaced with a single View when Fabric is on.
+ * Shadows are drawn with the CSS-like `boxShadow` style (outset and inset), which needs the
+ * New Architecture (React Native 0.76+). The earlier @react-native-community/art layers relied
+ * on custom shadow nodes that Fabric cannot render.
  */
-export function isFabric() {
-  return global.nativeFabricUIManager != null;
-}
 
 /* Fold shadowOpacity into the colour, since boxShadow has no separate opacity. */
 export function colorWithOpacity(color, opacity = 1) {
@@ -24,10 +21,9 @@ export function colorWithOpacity(color, opacity = 1) {
 }
 
 /*
- * Props are the ART props built by transformStyleProps / Neomorph: shadowOffset is {x, y}
- * and shadowRadius is already doubled, which matches a CSS blur radius. The Android-only
- * ART scaling (transformShadowPropsForAndroid) is not applied: boxShadow renders the same
- * on both platforms.
+ * Props are the layer props built by transformStyleProps / Neomorph: shadowOffset is {x, y}
+ * and shadowRadius is already doubled, which matches a CSS blur radius. boxShadow renders the
+ * same on both platforms.
  */
 export function toBoxShadow(
   { shadowOffset, shadowRadius, shadowColor, shadowOpacity },

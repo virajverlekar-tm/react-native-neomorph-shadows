@@ -8,8 +8,8 @@ import {
   brightness,
   calcOpacityFromRange,
 } from './helpers';
-import InnerShadowART from './InnerShadowART';
-import OuterShadowART from './OuterShadowART';
+import InnerShadowLayer from './InnerShadowLayer';
+import OuterShadowLayer from './OuterShadowLayer';
 
 export default class Neomorph extends React.PureComponent {
   render() {
@@ -95,8 +95,8 @@ export default class Neomorph extends React.PureComponent {
       if (useArt || Platform.OS !== 'ios') {
         return (
           <View pointerEvents={'none'}>
-            <OuterShadowART {...styleDark} />
-            <OuterShadowART {...styleLight} />
+            <OuterShadowLayer {...styleDark} />
+            <OuterShadowLayer {...styleLight} />
           </View>
         );
       } else {
@@ -146,8 +146,8 @@ export default class Neomorph extends React.PureComponent {
           }}
           {...otherProps}>
           <View style={[styles.containerInnerLayers, viewStyle]}>
-            <InnerShadowART {...styleDark} />
-            <InnerShadowART {...styleLight} />
+            <InnerShadowLayer {...styleDark} />
+            <InnerShadowLayer {...styleLight} />
           </View>
           <View style={{ ...viewStyle, ...insideViewStyle }}>{children}</View>
         </View>
